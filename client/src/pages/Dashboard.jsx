@@ -16,7 +16,7 @@ const Dashboard = ({ user, setUser }) => {
 
   const fetchStats = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/stats', {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/stats`, {
         headers: { 'x-auth-token': localStorage.getItem('token') }
       });
       setStats(res.data);

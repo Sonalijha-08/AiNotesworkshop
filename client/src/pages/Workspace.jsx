@@ -26,7 +26,7 @@ const Workspace = ({ user }) => {
 
   const fetchNotes = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/notes', {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/notes`, {
         headers: { 'x-auth-token': localStorage.getItem('token') }
       });
       setNotes(res.data);
@@ -40,7 +40,7 @@ const Workspace = ({ user }) => {
 
   const createNote = async () => {
     try {
-      const res = await axios.post('http://localhost:5000/api/notes', 
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/notes`, 
         { title: 'New Note', content: '', tags: [], category: 'General' },
         { headers: { 'x-auth-token': localStorage.getItem('token') } }
       );
@@ -54,7 +54,7 @@ const Workspace = ({ user }) => {
 
   const updateNote = async (updatedNote) => {
     try {
-      await axios.put(`http://localhost:5000/api/notes/${updatedNote._id}`, 
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/notes/${updatedNote._id}`, 
         updatedNote,
         { headers: { 'x-auth-token': localStorage.getItem('token') } }
       );
@@ -78,7 +78,7 @@ const Workspace = ({ user }) => {
   const deleteNote = async (id) => {
     if (!window.confirm('Delete this note?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/notes/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/notes/${id}`, {
         headers: { 'x-auth-token': localStorage.getItem('token') }
       });
       const remaining = notes.filter(n => n._id !== id);
@@ -94,7 +94,7 @@ const Workspace = ({ user }) => {
     if (!activeNote.content) return toast.error('Note is empty');
     setIsAiLoading(true);
     try {
-      const res = await axios.post(`http://localhost:5000/api/notes/${activeNote._id}/ai`, {}, {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/notes/${activeNote._id}/ai`, {}, {
         headers: { 'x-auth-token': localStorage.getItem('token') }
       });
       setActiveNote(res.data);
